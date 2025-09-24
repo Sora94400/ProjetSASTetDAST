@@ -1,0 +1,13 @@
+services: 
+  juice-shop:
+    container_name: juice-shop
+    image: bkimminich/juice-shop
+    ports:
+      - "3000:3000"
+
+  zap:
+    image: zaproxy/zap-stable
+    container_name: zap
+    volumes:
+      -  ./rapport:/zap/wrk
+    entrypoint: ["sleep", "infinity"]
